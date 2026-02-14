@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine’s Day, Annie 💜</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #5a0f8c, #f4c2c2);
+    overflow-x: hidden;
+    color: #fff;
+    text-align: center;
+    margin: 0;
+}
+h1 {
+    margin-top: 30px;
+    color: #ff4c4c;
+    text-shadow: 2px 2px 5px #000;
+}
+.popup {
+    display: none;
+    background: rgba(0,0,0,0.7);
+    margin: 40px auto;
+    padding: 25px;
+    width: 85%;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #ff4c4c;
+    font-size: 1.1em;
+    line-height: 1.6em;
+}
+.button {
+    padding: 12px 25px;
+    margin: 10px;
+    background: #ff4c4c;
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 1em;
+}
+.button:hover { transform: scale(1.08); }
+
+.heart {
+    position: absolute;
+    font-size: 22px;
+    animation: float 6s linear infinite;
+    cursor: pointer;
+}
+@keyframes float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-900px); }
+}
+
+.kiss {
+    position: absolute;
+    font-size: 2em;
+    animation: kissFloat 4s ease forwards;
+}
+@keyframes kissFloat {
+    0% { transform: translateY(0); opacity:1; }
+    100% { transform: translateY(-200px); opacity:0; }
+}
+
+#dancePopUp {
+    display:none;
+    font-size:3em;
+    margin-top:20px;
+    animation: danceMove 1s infinite alternate;
+}
+@keyframes danceMove {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-10px) rotate(10deg); }
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 10px; height: 10px;
+    opacity: 0.9;
+}
+</style>
+</head>
+<body>
+
+<h1>Happy Valentine’s Day 💜</h1>
+<p style="opacity:0.8;">Tap anywhere once 💜</p>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<div id="heartsContainer"></div>
+
+<!-- School Question -->
+<div id="schoolPopup" class="popup">
+    <p>Do you love your school, <strong>Chogoria Girls Senior School</strong>? 💜📚</p>
+    <button class="button" disabled>Yes 💜</button>
+    <button class="button" onclick="showSchoolMotivation()">No 😅</button>
+</div>
+
+<!-- School Motivation -->
+<div id="schoolMotivation" class="popup"></div>
+
+<!-- Love Paragraphs -->
+<div id="love1" class="popup"></div>
+<div id="love2" class="popup"></div>
+<div id="love3" class="popup"></div>
+
+<!-- Dance Button -->
+<div style="margin-top:20px;">
+    <button class="button" onclick="showDance()">Tap to see my dance for you 💃</button>
+    <div id="dancePopUp">💃💜✨</div>
+</div>
+
+<script>
+// Start music on first tap (mobile-friendly)
+document.addEventListener("click", function startMusic() {
+    document.getElementById("bgMusic").play().catch(()=>{});
+    document.removeEventListener("click", startMusic);
+});
+
+// Floating hearts
+const heartsContainer = document.getElementById('heartsContainer');
+for(let i=0;i<25;i++){
+    const heart = document.createElement('div');
+    heart.className='heart';
+    heart.style.left=Math.random()*window.innerWidth+'px';
+    heart.style.top=(window.innerHeight+Math.random()*500)+'px';
+    heart.innerHTML='💜';
+    heart.onclick = createKiss;
+    heartsContainer.appendChild(heart);
+}
+
+// Flying kisses
+function createKiss(){
+    const kiss = document.createElement('div');
+    kiss.className='kiss';
+    kiss.style.left=Math.random()*window.innerWidth+'px';
+    kiss.style.top=(window.innerHeight-50)+'px';
+    kiss.innerText='😘';
+    document.body.appendChild(kiss);
+    setTimeout(()=>{ kiss.remove(); },4000);
+}
+
+// School motivation text
+function showSchoolMotivation(){
+    const schoolDiv = document.getElementById('schoolMotivation');
+    schoolDiv.innerHTML = `
+    Annie 💜, right now your main focus should be your studies at Chogoria Girls Senior School 📚. 
+    I really want you to read well, succeed, and become proud of yourself. 
+    Don’t feel pressured by love or anything emotional. 
+    I’ll still be here, but your future matters first. 
+    Stay healthy, study smart, and keep shining. 
+    Silly Boy will always be cheering for you quietly from a distance 💜✨
+    <br><br>
+    <button class="button" onclick="showLove1()">Continue 💌</button>`;
+    schoolDiv.style.display='block';
+}
+
+// Natural human paragraphs
+function showLove1(){
+    document.getElementById('love1').innerHTML = `
+    Annie, I just want you to know that even when you're far away in school, you're always on my mind. 
+    I’m not trying to rush anything or pressure you in any way. 
+    I just genuinely care about you and your happiness. 
+    You made me understand what it means to truly like someone and be patient with them. 
+    I’ll always respect you, protect your peace, and support your dreams. That’s honestly all I want for you 💜
+    <br><br>
+    <button class="button" onclick="showLove2()">Next ➡️</button>`;
+    document.getElementById('love1').style.display='block';
+}
+
+function showLove2(){
+    document.getElementById('love2').innerHTML = `
+    And by the way… that Christmas joke when you said you wanted to break up 😭😂 
+    you nearly made me faint for real. My heart dropped so fast I didn’t even know what to reply. 
+    Then you came back laughing saying it was a joke… I swear you’re too funny for my life 😅💜. 
+    But it also made me realise how much I actually care about you.
+    <br><br>
+    <button class="button" onclick="showLove3()">Next ➡️</button>`;
+    document.getElementById('love2').style.display='block';
+}
+
+function showLove3(){
+    document.getElementById('love3').innerHTML = `
+    I’m not asking you to focus on love right now. 
+    I just want you to concentrate on your school, stay healthy, and become the best version of yourself. 
+    I’ll wait patiently and support you from afar. 
+    Study hard, Princess Annie 📚💜 — Silly Boy is proud of you always.
+    <br><br>
+    <button class="button" onclick="showConfetti()">Finish 💖</button>`;
+    document.getElementById('love3').style.display='block';
+}
+
+// Dance animation
+function showDance(){
+    const danceDiv = document.getElementById('dancePopUp');
+    danceDiv.style.display='block';
+    setTimeout(()=>{ danceDiv.style.display='none'; },5000);
+}
+
+// Confetti ending
+function showConfetti(){
+    for(let i=0;i<120;i++){
+        const confetti = document.createElement('div');
+        confetti.className='confetti-piece';
+        confetti.style.left=Math.random()*window.innerWidth+'px';
+        confetti.style.top='0px';
+        confetti.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+        document.body.appendChild(confetti);
+
+        let fall = setInterval(()=>{
+            let top = parseInt(confetti.style.top);
+            confetti.style.top = (top+5)+'px';
+            if(top>window.innerHeight){
+                confetti.remove();
+                clearInterval(fall);
+            }
+        },20);
+    }
+}
+
+// Fnish with school popup
+window.onload = function(){
+    document.getElementById('schoolPopup').style.display='block';
+};
+</script>
+
+</body>
+</html>
